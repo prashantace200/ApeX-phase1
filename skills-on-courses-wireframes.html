@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills on Courses — Wireframes (Phase 1.1)</title>
+<style>
+  :root{
+    --ink:#3a3a3a;--muted:#9a9a9a;--line:#d8d8d8;--field:#bdbdbd;
+    --sec-head:#6a6a6a;--blue:#2f6fd6;--err:#d0021b;--teal:#34b6c4;--teal-dark:#2a98a4;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:Helvetica,Arial,sans-serif;color:var(--ink);background:#e9eef1;}
+  .wf-nav{background:#2b2f33;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:50;}
+  .wf-nav strong{font-size:13px;letter-spacing:.04em;color:#9fe3eb;}
+  .wf-nav .tabs{display:flex;gap:6px;flex-wrap:wrap;}
+  .wf-nav button{background:#3c4147;color:#cfd4d8;border:1px solid #4a4f55;padding:6px 11px;border-radius:4px;font-size:12px;cursor:pointer;}
+  .wf-nav button.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+  .wf-nav .hint{font-size:11px;color:#7d848a;margin-left:auto;}
+  .app{background:#fff;max-width:1080px;margin:18px auto;border:1px solid #cfcfcf;min-height:640px;}
+  .tabbar{display:flex;border-bottom:1px solid var(--line);background:#fafafa;overflow-x:auto;}
+  .tabbar div{padding:16px 22px;font-size:15px;color:#555;white-space:nowrap;}
+  .tabbar div.active{color:#222;font-weight:600;box-shadow:inset 0 -3px 0 var(--teal);}
+  .body{padding:8px 40px 44px;}
+  .toperr{color:var(--err);font-size:17px;font-weight:600;text-align:center;padding:14px 0 4px;}
+  .sec-head{font-size:22px;color:var(--sec-head);font-weight:600;margin:32px 0 20px;}
+
+  .row{display:flex;align-items:flex-start;margin-bottom:20px;}
+  .row > label{width:250px;font-size:16px;color:#3a3a3a;padding-top:9px;flex-shrink:0;line-height:1.35;}
+  .row .ctrl{flex:1;max-width:740px;}
+  .info{display:inline-block;width:15px;height:15px;border:1px solid #aaa;border-radius:50%;font-size:10px;line-height:15px;text-align:center;color:#888;margin-left:5px;}
+  select,input[type=text]{width:100%;border:1px solid var(--field);border-radius:3px;padding:9px 10px;font-size:14px;background:#fff;color:#333;font-family:inherit;}
+  .inline-err{color:var(--err);font-size:13px;margin-top:6px;}
+  .hint-sm{font-size:13px;color:var(--muted);margin-top:6px;}
+
+  /* skill rows: label-left, three inline controls */
+  .skrow{display:flex;align-items:flex-start;margin-bottom:14px;}
+  .skrow > label{width:250px;font-size:15px;color:#3a3a3a;padding-top:9px;flex-shrink:0;}
+  .skrow .triple{flex:1;max-width:740px;display:flex;gap:12px;align-items:flex-start;}
+  .skrow .triple .f{flex:1;}
+  .skrow .triple .f .cap{font-size:11px;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em;}
+  .conftext{padding:9px 0;font-size:14px;color:#333;}
+  .conftext b{font-weight:600;}
+  .del{color:#b44;cursor:pointer;font-size:18px;padding-top:7px;width:20px;text-align:center;flex-shrink:0;}
+  .addskill{color:var(--teal);font-size:14px;cursor:pointer;display:inline-block;margin:2px 0 6px 250px;}
+  .addskill:hover{text-decoration:underline;}
+  .noskill{margin:0 0 10px 250px;color:#aaa;font-style:italic;font-size:14px;}
+
+  .btn{background:var(--teal);color:#fff;border:none;border-radius:4px;padding:10px 18px;font-size:14px;cursor:pointer;}
+  .btn:hover{background:var(--teal-dark);}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;}
+  .genrow{display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap;}
+  .genrow .note{font-size:13px;color:#7a7a7a;}
+  .aimsg{font-size:14px;color:#8a6d1f;margin:6px 0 18px;}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid #cfa;border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-2px;margin-right:7px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .ckrow{display:flex;gap:11px;align-items:flex-start;margin:24px 0 6px;}
+  .ckrow .txt{font-size:15px;color:#333;}
+  .ckrow .sub{font-size:13px;color:#888;margin-top:5px;}
+  .ckrow.disabled{opacity:.55;}
+  .ckrow .sub.req{color:var(--err);}
+
+  .submitbar{margin:30px 0 0;}
+  .submitbar .btn{padding:11px 40px;font-size:15px;}
+  .screen{display:none;}
+  .screen.active{display:block;}
+  .annot{background:#fffbe6;border:1px dashed #e6cf6b;color:#7a6a1f;font-size:12px;padding:8px 12px;margin:16px 0 0;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="wf-nav">
+  <strong>WIREFRAME &middot; Skills on Courses (Phase 1.1)</strong>
+  <div class="tabs">
+    <button data-s="empty" class="active">1 &middot; Empty / manual</button>
+    <button data-s="generating">2 &middot; AI generating</button>
+    <button data-s="populated">3 &middot; Populated + validated</button>
+    <button data-s="error">4 &middot; SkillUp gate error</button>
+  </div>
+  <span class="hint">low-fidelity &middot; matches SimpleX course-edit</span>
+</div>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="empty">
+  <div class="app">
+    <div class="tabbar"><div class="active">Basics</div><div>Detailed Content</div><div>Additional Content</div><div>Set Price</div><div>Enterprise Content</div><div>Mobile Content</div><div>Coupons</div></div>
+    <div class="body">
+      <div class="sec-head">Course Basics</div>
+      <div class="row"><label>Part of other product offering <span class="info">i</span></label><div class="ctrl"><select><option>Simplilearn SkillUp</option><option>None</option></select></div></div>
+      <div class="row"><label>LMS course level* <span class="info">i</span></label><div class="ctrl"><select><option>Foundational</option><option>None</option></select></div></div>
+
+      <div class="sec-head">Skills</div>
+      <div class="genrow">
+        <button class="btn" onclick="go('generating')">Generate with AI</button>
+        <span class="note">Auto-fills skills, level &amp; confidence from course details. You review before validating. (Detailed in Phase 1.2.)</span>
+      </div>
+
+      <div style="margin-top:24px;font-size:16px;color:#444;font-weight:600;">Primary Skills <span style="font-weight:400;color:#999;font-size:13px;">(0 / 3)</span></div>
+      <div style="height:12px;"></div>
+      <div class="noskill">No primary skills added. Add manually or generate with AI.</div>
+      <span class="addskill" onclick="go('populated')">+ Add primary skill</span>
+
+      <div style="margin-top:24px;font-size:16px;color:#444;font-weight:600;">Secondary Skills <span style="font-weight:400;color:#999;font-size:13px;">(0 / 5)</span></div>
+      <div style="height:12px;"></div>
+      <div class="noskill">No secondary skills added.</div>
+      <span class="addskill" onclick="go('populated')">+ Add secondary skill</span>
+
+      <div class="ckrow disabled">
+        <input type="checkbox" disabled>
+        <div><div class="txt">I have reviewed and validated the skills listed above.</div>
+        <div class="sub">If this checkbox is not selected, the skills section will not be visible on the program page on SkillUp Library. (Selectable only once at least one Primary skill exists.)</div></div>
+      </div>
+
+      <div class="submitbar"><button class="btn">Submit</button></div>
+      <div class="annot">Flat SimpleX style. Skills added manually or via Generate with AI. Limits: Primary up to 3, Secondary up to 5 — easily configurable.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="generating">
+  <div class="app">
+    <div class="tabbar"><div class="active">Basics</div><div>Detailed Content</div><div>Additional Content</div><div>Set Price</div><div>Enterprise Content</div><div>Mobile Content</div><div>Coupons</div></div>
+    <div class="body">
+      <div class="sec-head">Course Basics</div>
+      <div class="row"><label>Part of other product offering <span class="info">i</span></label><div class="ctrl"><select><option>Simplilearn SkillUp</option></select></div></div>
+      <div class="row"><label>LMS course level* <span class="info">i</span></label><div class="ctrl"><select><option>Foundational</option></select></div></div>
+
+      <div class="sec-head">Skills</div>
+      <div class="genrow">
+        <button class="btn" disabled><span class="spin"></span>Generating…</button>
+        <span class="note">Processing in the background.</span>
+      </div>
+      <div class="aimsg">This can take up to <b>5–10 minutes</b>. Please come back later — when you return, the skill fields will be populated for your review.</div>
+      <div class="noskill" style="margin-left:0;">Waiting for AI to populate Primary &amp; Secondary skills…</div>
+
+      <div class="submitbar"><button class="btn">Submit</button></div>
+      <div class="annot">Static message only — no live progress bar. User may leave and return; fields populate when ready.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="populated">
+  <div class="app">
+    <div class="tabbar"><div class="active">Basics</div><div>Detailed Content</div><div>Additional Content</div><div>Set Price</div><div>Enterprise Content</div><div>Mobile Content</div><div>Coupons</div></div>
+    <div class="body">
+      <div class="sec-head">Course Basics</div>
+      <div class="row"><label>Part of other product offering <span class="info">i</span></label><div class="ctrl"><select><option>Simplilearn SkillUp</option></select></div></div>
+      <div class="row"><label>LMS course level* <span class="info">i</span></label><div class="ctrl"><select><option>Foundational</option></select></div></div>
+
+      <div class="sec-head">Skills</div>
+      <div class="genrow">
+        <button class="btn" onclick="go('generating')">Regenerate with AI</button>
+        <span class="note">Generated by AI · review, edit, or add manually before validating.</span>
+      </div>
+
+      <div style="margin-top:24px;font-size:16px;color:#444;font-weight:600;">Primary Skills <span style="font-weight:400;color:#999;font-size:13px;">(2 / 3)</span></div>
+      <div style="height:14px;"></div>
+
+      <div class="skrow"><label>Primary Skill 1</label>
+        <div class="triple">
+          <div class="f"><div class="cap">Skill (from Skill Bank)</div><select><option selected>SQL</option><option>Data Analysis</option></select></div>
+          <div class="f"><div class="cap">Level</div><select><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+          <div class="f"><div class="cap">Confidence</div><div class="conftext">0.92 — <b>High</b></div></div>
+        </div>
+        <span class="del" onclick="this.closest('.skrow').remove()">×</span>
+      </div>
+      <div class="skrow"><label>Primary Skill 2</label>
+        <div class="triple">
+          <div class="f"><div class="cap">Skill (from Skill Bank)</div><select><option selected>Data Analysis</option></select></div>
+          <div class="f"><div class="cap">Level</div><select><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+          <div class="f"><div class="cap">Confidence</div><div class="conftext">0.71 — <b>High</b></div></div>
+        </div>
+        <span class="del" onclick="this.closest('.skrow').remove()">×</span>
+      </div>
+      <span class="addskill" style="margin-left:0;">+ Add primary skill</span>
+
+      <div style="margin-top:28px;font-size:16px;color:#444;font-weight:600;">Secondary Skills <span style="font-weight:400;color:#999;font-size:13px;">(3 / 5)</span></div>
+      <div style="height:14px;"></div>
+
+      <div class="skrow"><label>Secondary Skill 1</label>
+        <div class="triple">
+          <div class="f"><div class="cap">Skill (from Skill Bank)</div><select><option selected>Data Visualization</option></select></div>
+          <div class="f"><div class="cap">Level</div><select><option selected>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div class="f"><div class="cap">Confidence</div><div class="conftext">0.55 — <b>Medium</b></div></div>
+        </div>
+        <span class="del" onclick="this.closest('.skrow').remove()">×</span>
+      </div>
+      <div class="skrow"><label>Secondary Skill 2</label>
+        <div class="triple">
+          <div class="f"><div class="cap">Skill (from Skill Bank)</div><select><option selected>Excel</option></select></div>
+          <div class="f"><div class="cap">Level</div><select><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+          <div class="f"><div class="cap">Confidence</div><div class="conftext">0.48 — <b>Medium</b></div></div>
+        </div>
+        <span class="del" onclick="this.closest('.skrow').remove()">×</span>
+      </div>
+      <div class="skrow"><label>Secondary Skill 3</label>
+        <div class="triple">
+          <div class="f"><div class="cap">Skill (from Skill Bank)</div><select><option selected>Reporting</option></select></div>
+          <div class="f"><div class="cap">Level</div><select><option selected>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          <div class="f"><div class="cap">Confidence</div><div class="conftext">0.22 — <b>Low</b></div></div>
+        </div>
+        <span class="del" onclick="this.closest('.skrow').remove()">×</span>
+      </div>
+      <span class="addskill" style="margin-left:0;">+ Add secondary skill</span>
+
+      <div class="ckrow">
+        <input type="checkbox" checked>
+        <div><div class="txt">I have reviewed and validated the skills listed above.</div>
+        <div class="sub">If this checkbox is not selected, the skills section will not be visible on the program page on SkillUp Library.</div></div>
+      </div>
+
+      <div class="submitbar"><button class="btn">Submit</button></div>
+      <div class="annot">Confidence from AI, shown 0.01–1.0 with band word: Low 0.01–0.33 · Medium 0.34–0.66 · High 0.67–1.0 (configurable). Level editable by reviewer. Single Submit saves the whole section.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="error">
+  <div class="app">
+    <div class="tabbar"><div class="active">Basics</div><div>Detailed Content</div><div>Additional Content</div><div>Set Price</div><div>Enterprise Content</div><div>Mobile Content</div><div>Coupons</div></div>
+    <div class="body">
+      <div class="toperr">Unable to save changes. Please check your inputs.</div>
+      <div class="sec-head">Course Basics</div>
+      <div class="row"><label>Part of other product offering <span class="info">i</span></label><div class="ctrl"><select style="border-color:var(--err);background:#fff7f6;"><option>Simplilearn SkillUp</option><option>None</option></select><div class="inline-err">Requires at least one Primary skill and a ticked validation checkbox.</div></div></div>
+      <div class="row"><label>LMS course level* <span class="info">i</span></label><div class="ctrl"><select><option>Foundational</option></select></div></div>
+
+      <div class="sec-head">Skills</div>
+      <div class="genrow">
+        <button class="btn" onclick="go('generating')">Generate with AI</button>
+        <span class="note">Auto-fills skills, level &amp; confidence from course details.</span>
+      </div>
+
+      <div style="margin-top:24px;font-size:16px;color:#444;font-weight:600;">Primary Skills <span style="font-weight:400;color:#999;font-size:13px;">(1 / 3)</span></div>
+      <div style="height:14px;"></div>
+      <div class="skrow"><label>Primary Skill 1</label>
+        <div class="triple">
+          <div class="f"><div class="cap">Skill (from Skill Bank)</div><select><option selected>SQL</option></select></div>
+          <div class="f"><div class="cap">Level</div><select><option selected>Intermediate</option></select></div>
+          <div class="f"><div class="cap">Confidence</div><div class="conftext">0.92 — <b>High</b></div></div>
+        </div>
+        <span class="del">×</span>
+      </div>
+      <span class="addskill" style="margin-left:0;">+ Add primary skill</span>
+
+      <div class="ckrow">
+        <input type="checkbox">
+        <div><div class="txt">I have reviewed and validated the skills listed above.</div>
+        <div class="sub req">Must be selected before this course can be saved as Simplilearn SkillUp.</div></div>
+      </div>
+
+      <div class="annot"><b>Persistent rule (checked on Submit):</b> while set to Simplilearn SkillUp, the course must keep ≥1 Primary skill and the checkbox ticked. Switching to SkillUp without them, removing the last Primary skill, or unticking the box all fail on save with the same message.</div>
+      <div class="submitbar"><button class="btn">Submit</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.wf-nav button').forEach(b=>b.classList.toggle('active', b.dataset.s===id));
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.wf-nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+</script>
+</body>
+</html>
